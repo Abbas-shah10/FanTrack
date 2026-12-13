@@ -27,6 +27,11 @@ export async function POST(request: NextRequest) {
         .describe(
           "The name of the event, e.g., Annual Tech Conference. If not mentioned, return an empty string",
         ),
+      endDate: z
+        .string()
+        .describe(
+          "Event end date, YYYY-MM-DD. If single-day, same as eventDate",
+        ),
     }),
     messages: [
       {
@@ -55,7 +60,7 @@ export async function POST(request: NextRequest) {
         }),
       ),
     }),
-    prompt: `The user is going to attend "${object.eventName}" in ${object.city} on ${object.eventDate}.
+    prompt: `The user is going to attend "${object.eventName}" in ${object.city} on ${object.eventDate} to ${object.endDate}.
   Please generate a 1-day itinerary for them, including morning, afternoon, and evening activities. Return in the specified JSON format.`,
   });
 

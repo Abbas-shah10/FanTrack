@@ -10,6 +10,10 @@ FanTrack is a web app that turns user preferences into AI-generated plans for co
 - Supports concerts and other live events
 - Provides clear, editable itineraries
 
+## Problems I Faced
+
+- Face the fetching Response from AI where it was not showing the response so i fix it by adding output: "object"
+
 ## How It Works
 
 1. Enter the event details and your preferences.
