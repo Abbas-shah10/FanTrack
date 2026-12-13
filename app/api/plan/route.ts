@@ -6,7 +6,8 @@ import { connectDB } from "@/lib/db";
 import { Trip } from "@/models/Trips";
 
 export async function POST(request: NextRequest) {
-  const userInput = await request.json();
+  const body = await request.json();
+  const userInput = body.userInput;
 
   const sourceText = `Join us for the ${userInput.eventName} in ${userInput.city} on ${userInput.eventDate}!`;
 
@@ -69,6 +70,12 @@ export async function POST(request: NextRequest) {
   });
 
   await connectDB();
+
+  const existingEventName = await Trip.findOne({ eventName });
+
+  if (existingEventName) {
+    return NextResponse.json({ error: "Same event name also exists" });
+  }
 
   const trip = await Trip.create({
     userInput: String(userInput),
