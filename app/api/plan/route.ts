@@ -2,6 +2,8 @@ import { generateObject } from "ai";
 import { google } from "@ai-sdk/google";
 import z from "zod";
 import { NextRequest, NextResponse } from "next/server";
+import { connectDB } from "@/lib/db";
+import { Trip } from "@/models/Trips";
 
 export async function POST(request: NextRequest) {
   const userInput = await request.json();
@@ -64,5 +66,22 @@ export async function POST(request: NextRequest) {
   Please generate a 1-day itinerary for them, including morning, afternoon, and evening activities. Return in the specified JSON format.`,
   });
 
-  return NextResponse.json({ object, itinerary });
+  await connectDB();
+
+  const trip = await Trip.create({
+    userInput,
+    eventInfo: {
+      eventName: object.eventName,
+      city: object.city,
+      eventDate: object.eventDate,
+    },
+    itinerary,
+    status: "draft",
+  });
+
+  if (!trip) {
+    NextResponse.json({ error: "error Creating new Trip" }, { status: 400 });
+  }
+
+  return NextResponse.json({ eventInfo, itinerary, tripId: trip._id });
 }
