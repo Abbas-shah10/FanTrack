@@ -10,7 +10,9 @@ export async function POST(request: NextRequest) {
 
   const sourceText = `Join us for the ${userInput.eventName} in ${userInput.city} on ${userInput.eventDate}!`;
 
-  const { object } = await generateObject({
+  const {
+    object: { city, eventDate, eventName, endDate },
+  } = await generateObject({
     model: google("gemini-3.5-flash-lite"),
     output: "object",
     schema: z.object({
@@ -43,7 +45,7 @@ export async function POST(request: NextRequest) {
     ],
   });
 
-  if (!object.city || !object.eventDate || !object.eventName) {
+  if (!city || !eventDate || !eventName) {
     return Response.json(
       {
         error:
@@ -62,18 +64,18 @@ export async function POST(request: NextRequest) {
         }),
       ),
     }),
-    prompt: `The user is going to attend "${object.eventName}" in ${object.city} on ${object.eventDate} to ${object.endDate}.
+    prompt: `The user is going to attend "${eventName}" in ${city} on ${eventDate} to ${endDate}.
   Please generate a 1-day itinerary for them, including morning, afternoon, and evening activities. Return in the specified JSON format.`,
   });
 
   await connectDB();
 
   const trip = await Trip.create({
-    userInput,
+    userInput: String(userInput),
     eventInfo: {
-      eventName: object.eventName,
-      city: object.city,
-      eventDate: object.eventDate,
+      eventName: eventName,
+      city: city,
+      eventDate: eventDate,
     },
     itinerary,
     status: "draft",
@@ -83,5 +85,5 @@ export async function POST(request: NextRequest) {
     NextResponse.json({ error: "error Creating new Trip" }, { status: 400 });
   }
 
-  return NextResponse.json({ eventInfo, itinerary, tripId: trip._id });
+  return NextResponse.json({ itinerary, tripId: trip._id });
 }
