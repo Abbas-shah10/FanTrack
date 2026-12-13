@@ -3,10 +3,16 @@ import { google } from "@ai-sdk/google";
 import z from "zod";
 import { NextRequest, NextResponse } from "next/server";
 
+const sourceText =
+  "Join us for the Annual Tech Conference in New York on December 12, 2026!";
+
 export async function POST(request: NextRequest) {
   const userInput = await request.json();
-  const { object: eventInfo } = await generateObject({
+  console.log(userInput);
+
+  const { object } = await generateObject({
     model: google("gemini-3.5-flash-lite"),
+    output: "object",
     schema: z.object({
       city: z
         .string()
@@ -24,17 +30,15 @@ export async function POST(request: NextRequest) {
           "The name of the event, e.g., Annual Tech Conference. If not mentioned, return an empty string",
         ),
     }),
-    prompt: `You are a data extraction assistant. Please extract information from the following user request:
-"${userInput}"
-
-Requirements:
-- city: The city where the event is located
-- eventDate: The date of the event (YYYY-MM-DD)
-- eventName: The name of the event
-If a field is not mentioned in the user request, return an empty string. Do not fabricate or fill in "Unknown".`,
+    messages: [
+      {
+        role: "user",
+        content: `Extract the city, event date, and event name from this source text: "${sourceText}"`,
+      },
+    ],
   });
 
-  if (!eventInfo.city || !eventInfo.eventDate || !eventInfo.eventName) {
+  if (!object.city || !object.eventDate || !object.eventName) {
     return Response.json(
       {
         error:
@@ -53,9 +57,9 @@ If a field is not mentioned in the user request, return an empty string. Do not 
         }),
       ),
     }),
-    prompt: `The user is going to attend "${eventInfo.eventName}" in ${eventInfo.city} on ${eventInfo.eventDate}.
-Please generate a 1-day itinerary for them, including morning, afternoon, and evening activities. Return in the specified JSON format.`,
+    prompt: `The user is going to attend "${object.eventName}" in ${object.city} on ${object.eventDate}.
+  Please generate a 1-day itinerary for them, including morning, afternoon, and evening activities. Return in the specified JSON format.`,
   });
 
-  return Response.json({ eventInfo, itinerary });
+  return NextResponse.json({ object, itinerary });
 }

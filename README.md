@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FanTrack
+
+FanTrack is a web app that turns user preferences into AI-generated plans for concerts and live events. Enter details such as an artist, venue, city, date, budget, and travel interests, and FanTrack creates a personalized visit itinerary.
+
+## Features
+
+- Collects event and travel preferences through a simple interface
+- Uses AI to generate a customized concert visit plan
+- Suggests transportation, dining, scheduling, and nearby attractions
+- Supports concerts and other live events
+- Provides clear, editable itineraries
+
+## How It Works
+
+1. Enter the event details and your preferences.
+2. FanTrack sends the information to the AI.
+3. The AI creates a personalized visit plan.
+4. Review and adjust the itinerary before you go.
+
+## Example Input
+
+- Event: Concert
+- Artist: [Artist name]
+- City: [City]
+- Date: [Date]
+- Budget: [Budget]
+- Interests: Food, music, museums, and nightlife
+
+## Example Output
+
+- Suggested arrival and departure times
+- Transportation and parking options
+- Places to eat before or after the event
+- Nearby attractions and activities
+- A day-by-day or hour-by-hour schedule
+- Helpful notes and backup plans
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies and start the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+If the app uses an AI API, create a `.env` file and add the required API key:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+AI_API_KEY=your_api_key_here
+```
 
-## Learn More
+Never commit API keys or other secrets to the repository.
 
-To learn more about Next.js, take a look at the following resources:
+## Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Frontend framework: TBD
+- AI integration: TBD
+- Styling: TBD
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contributing
 
-## Deploy on Vercel
+Contributions are welcome. Fork the repository, create a feature branch, and submit a pull request.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Add your project's license here.
