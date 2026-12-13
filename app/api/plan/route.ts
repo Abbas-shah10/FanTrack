@@ -6,10 +6,11 @@ import { connectDB } from "@/lib/db";
 import { Trip } from "@/models/Trips";
 
 export async function POST(request: NextRequest) {
-  const body = await request.json();
-  const userInput = body.userInput;
+  const { userInput } = await request.json();
 
-  const sourceText = `Join us for the ${userInput.eventName} in ${userInput.city} on ${userInput.eventDate}!`;
+  if (!userInput || typeof userInput !== "string") {
+    return Response.json({ error: "userInput is required" }, { status: 400 });
+  }
 
   const {
     object: { city, eventDate, eventName, endDate },
@@ -41,7 +42,7 @@ export async function POST(request: NextRequest) {
     messages: [
       {
         role: "user",
-        content: `Extract the city, event date, and event name from this source text: "${sourceText}"`,
+        content: `Extract the city, event date, and event name from this source text: "${userInput}"`,
       },
     ],
   });
