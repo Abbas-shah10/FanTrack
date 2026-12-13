@@ -3,12 +3,10 @@ import { google } from "@ai-sdk/google";
 import z from "zod";
 import { NextRequest, NextResponse } from "next/server";
 
-const sourceText =
-  "Join us for the Annual Tech Conference in New York on December 12, 2026!";
-
 export async function POST(request: NextRequest) {
   const userInput = await request.json();
-  console.log(userInput);
+
+  const sourceText = `Join us for the ${userInput.eventName} in ${userInput.city} on ${userInput.eventDate}!`;
 
   const { object } = await generateObject({
     model: google("gemini-3.5-flash-lite"),
