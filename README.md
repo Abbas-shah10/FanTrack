@@ -13,6 +13,7 @@ FanTrack is a web app that turns user preferences into AI-generated plans for co
 ## Problems I Faced
 
 - Face the fetching Response from AI where it was not showing the response so i fix it by adding output: "object"
+- Then i faced the frontend page where i send the form field request but not generating or returning the AI response.
 
 ## How It Works
 
