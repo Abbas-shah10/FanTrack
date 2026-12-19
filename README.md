@@ -9,6 +9,7 @@ FanTrack is a web app that turns user preferences into AI-generated plans for co
 - Suggests transportation, dining, scheduling, and nearby attractions
 - Supports concerts and other live events
 - Provides clear, editable itineraries
+- Authentication (Sign-in, Sign-up, Logout)
 
 ## Problems I Faced
 
