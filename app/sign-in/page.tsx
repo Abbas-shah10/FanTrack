@@ -1,3 +1,4 @@
+import Link from "next/link";
 import React from "react";
 
 const Page = () => {
@@ -5,7 +6,7 @@ const Page = () => {
     <main className="min-h-screen bg-white text-slate-900">
       <div className="mx-auto grid min-h-screen max-w-7xl lg:grid-cols-2">
         <section className="flex flex-col px-6 py-8 sm:px-12 lg:px-20">
-          <a
+          <Link
             href="/"
             className="flex w-fit items-center gap-2.5 font-semibold tracking-tight"
           >
@@ -33,7 +34,7 @@ const Page = () => {
               </svg>
             </span>
             <span className="text-lg">Fantrack</span>
-          </a>
+          </Link>
 
           <div className="flex flex-1 items-center justify-center py-14">
             <div className="w-full max-w-md">
