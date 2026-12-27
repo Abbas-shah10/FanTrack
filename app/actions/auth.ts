@@ -3,7 +3,6 @@
 import bcrypt from "bcryptjs";
 import { User } from "@/models/User";
 import { connectDB } from "@/lib/db";
-import { NextResponse } from "next/server";
 import { signIn } from "@/lib/auth";
 
 export async function signUp(formData: FormData) {
