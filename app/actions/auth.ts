@@ -11,17 +11,17 @@ export async function signUp(formData: FormData) {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
 
-  connectDB();
+  await connectDB();
 
   const existingUser = await User.findOne({ email });
 
   if (existingUser) {
-    return NextResponse.json({ error: "User already exists with this email" });
+    return { error: "User already exists with this email or username" };
   }
 
   const hashedPassword = await bcrypt.hash(password, 10);
 
-  const user = await User.create({
+  await User.create({
     username,
     email,
     password: hashedPassword,
@@ -32,6 +32,4 @@ export async function signUp(formData: FormData) {
     password,
     redirectTo: "/",
   });
-
-  return NextResponse.json(user);
 }
