@@ -32,3 +32,28 @@ export async function signUp(formData: FormData) {
     redirectTo: "/",
   });
 }
+
+export async function SignIn(formData: FormData) {
+  const email = formData.get("email") as string;
+  const password = formData.get("password") as string;
+
+  await connectDB();
+
+  const user = await User.findOne({ email });
+
+  if (user) {
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+
+    if (isPasswordValid) {
+      await signIn("credentials", {
+        email,
+        password,
+        redirectTo: "/",
+      });
+    } else {
+      return { error: "Password is invalid" };
+    }
+  } else {
+    return { error: "User does not exists" };
+  }
+}
