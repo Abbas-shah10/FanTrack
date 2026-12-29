@@ -2,9 +2,16 @@ import { NextResponse, type NextRequest } from "next/server";
 import { auth } from "./lib/auth";
 
 export function middleware(req: NextRequest) {
-  const { userId } = auth();
+  const isLoggedIn = !!auth?.user;
+  const isAuthPage = req.nextUrl.pathname.startsWith("/sign-in");
 
-  if (!userId) {
+  if (isAuthPage) {
+    if (isLoggedIn) {
+      return NextResponse.redirect(new URL("/", req.url));
+    }
+  }
+
+  if (!isLoggedIn) {
     return NextResponse.redirect(new URL("/sign-in", req.url));
   }
   return NextResponse.next();
