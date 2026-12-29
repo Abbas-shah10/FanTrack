@@ -1,20 +1,37 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { auth } from "./lib/auth";
 
 export function middleware(req: NextRequest) {
-  const isLoggedIn = !!auth?.user;
-  const isAuthPage = req.nextUrl.pathname.startsWith("/sign-in");
+  const { pathname } = req.nextUrl;
 
+  // Define all public/auth routes here
+  const isAuthPage =
+    pathname.startsWith("/sign-in") || pathname.startsWith("/sign-up");
+  const isPublicPage = pathname === "/"; // Add other public routes if needed
+
+  const sessionCookie =
+    req.cookies.get("better-auth.session_token") ||
+    req.cookies.get("__Secure-better-auth.session_token") ||
+    req.cookies.get("authjs.session-token") ||
+    req.cookies.get("__Secure-authjs.session-token");
+
+  // 1. Handle sign-in and sign-up pages
   if (isAuthPage) {
-    if (isLoggedIn) {
-      return NextResponse.redirect(new URL("/", req.url));
+    if (sessionCookie) {
+      return NextResponse.redirect(new URL("/dashboard", req.url));
     }
     return NextResponse.next();
   }
 
-  if (!isLoggedIn) {
+  // 2. Allow public landing pages without login
+  if (isPublicPage) {
+    return NextResponse.next();
+  }
+
+  // 3. Protect all other routes
+  if (!sessionCookie) {
     return NextResponse.redirect(new URL("/sign-in", req.url));
   }
+
   return NextResponse.next();
 }
 
