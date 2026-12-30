@@ -1,3 +1,4 @@
+"use client";
 import { SignIn } from "@/app/actions/auth";
 import Link from "next/link";
 import React, { useActionState } from "react";
