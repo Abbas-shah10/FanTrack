@@ -5,6 +5,7 @@ import { connectDB } from "./db";
 import { User } from "@/models/User";
 
 export const { handlers, auth, signOut, signIn } = NextAuth({
+  secret: process.env.AUTH_SECRET,
   session: { strategy: "jwt" },
   pages: { signIn: "/sign-in" },
   providers: [

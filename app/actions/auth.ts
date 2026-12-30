@@ -44,28 +44,32 @@ export async function signUp(prevState: unknown, formData: FormData) {
   }
 }
 
-export async function SignIn(formData: FormData) {
+export async function SignIn(prevState: unknown, formData: FormData) {
   const email = formData.get("email")?.toString().trim();
   const password = formData.get("password")?.toString().trim();
 
-  await connectDB();
+  try {
+    await connectDB();
 
-  const user = await User.findOne({ email });
+    const user = await User.findOne({ email });
 
-  if (user) {
-    const isPasswordValid = await bcrypt.compare(password, user.password);
+    if (user) {
+      const isPasswordValid = await bcrypt.compare(password, user.password);
 
-    if (isPasswordValid) {
-      await signIn("credentials", {
-        email,
-        password,
-        redirectTo: "/",
-      });
+      if (isPasswordValid) {
+        await signIn("credentials", {
+          email,
+          password,
+          redirectTo: "/",
+        });
+      } else {
+        return { error: "Password is invalid" };
+      }
     } else {
-      return { error: "Password is invalid" };
+      return { error: "User does not exists" };
     }
-  } else {
-    return { error: "User does not exists" };
+  } catch (error: any) {
+    return { error: "Internal Server error" };
   }
 }
 
