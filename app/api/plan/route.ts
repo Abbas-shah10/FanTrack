@@ -94,6 +94,7 @@ export async function POST(request: NextRequest) {
     },
     itinerary,
     status: "draft",
+    userId: session?.user?.id,
   });
 
   if (!trip) {

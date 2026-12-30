@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { signOutAction } from "./actions/auth";
 
 export default function Home() {
   const [input, setInput] = useState("");
@@ -32,8 +33,15 @@ export default function Home() {
 
   return (
     <main className="p-8 max-w-3xl mx-auto">
-      <h1 className="text-2xl font-bold mb-4">FanQuest</h1>
-
+      <div className="flex items-center justify-between mb-12">
+        <h1 className="text-2xl font-bold mb-4">FanQuest</h1>
+        <button
+          onClick={signOutAction}
+          className="px-3 py-2 bg-red-500 rounded-md hover:bg-red-200 transition-all"
+        >
+          Sign Out
+        </button>
+      </div>
       <div className="flex gap-2 mb-6">
         <input
           className="border p-2 flex-1 rounded"

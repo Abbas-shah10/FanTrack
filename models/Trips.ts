@@ -25,8 +25,8 @@ const tripSchema = new Schema(
       default: "draft",
     },
     userId: {
-      type: String,
-      default: "demo-user", // placeholder until auth exists
+      type: Schema.Types.ObjectId,
+      ref: "User",
     },
     stageTrace: [
       {
