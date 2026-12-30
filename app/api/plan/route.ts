@@ -4,12 +4,19 @@ import z from "zod";
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { Trip } from "@/models/Trips";
+import { auth } from "@/lib/auth";
 
 export async function POST(request: NextRequest) {
+  const session = await auth();
+
   const { userInput } = await request.json();
 
   if (!userInput || typeof userInput !== "string") {
     return Response.json({ error: "userInput is required" }, { status: 400 });
+  }
+
+  if (!session?.user) {
+    return { error: "Please Sign In First" };
   }
 
   const {
