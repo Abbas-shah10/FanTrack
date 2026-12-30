@@ -1,7 +1,9 @@
+import { SignIn } from "@/app/actions/auth";
 import Link from "next/link";
-import React from "react";
+import React, { useActionState } from "react";
 
 const Page = () => {
+  const [state, formAction, isPending] = useActionState(SignIn, null);
   return (
     <main className="min-h-screen bg-white text-slate-900">
       <div className="mx-auto  min-h-screen max-w-7xl lg:grid-cols-2">
@@ -50,7 +52,7 @@ const Page = () => {
                 </p>
               </div>
 
-              <form className="space-y-5">
+              <form className="space-y-5" action={formAction}>
                 <div>
                   <label
                     htmlFor="email"
@@ -108,7 +110,7 @@ const Page = () => {
                   type="submit"
                   className="w-full rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/30"
                 >
-                  Sign in
+                  {isPending ? "Signing In" : "Sign In"}
                 </button>
               </form>
 
