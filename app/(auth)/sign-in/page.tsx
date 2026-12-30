@@ -51,6 +51,9 @@ const Page = () => {
                   Enter your details to pick up where you left off.
                 </p>
               </div>
+              {state?.error && (
+                <p className="text-sm text-red-400">{state.error}</p>
+              )}
 
               <form className="space-y-5" action={formAction}>
                 <div>
