@@ -77,7 +77,10 @@ export default function Home() {
         <div key={trip._id} className="border rounded p-4 mb-4">
           <div className="flex items-center justify-between">
             <h3 className="font-bold">{trip.eventInfo.eventName}</h3>
-            <button className="bg-red-600 hover:bg-red-400 transition-all px-2 py-2 rounded-md">
+            <button
+              onClick={() => deleteTripById(trip._id)}
+              className="bg-red-600 hover:bg-red-400 transition-all px-2 py-2 rounded-md"
+            >
               Delete
             </button>
           </div>
