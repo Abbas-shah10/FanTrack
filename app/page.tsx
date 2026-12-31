@@ -6,6 +6,7 @@ export default function Home() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [trips, setTrips] = useState<any[]>([]);
+  const [deletePending, setDeletePending] = useState<boolean>(false);
 
   async function loadTrips() {
     const res = await fetch("/api/trips");
@@ -36,6 +37,8 @@ export default function Home() {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
     });
+
+    setDeletePending(true);
   }
 
   return (
@@ -81,7 +84,7 @@ export default function Home() {
               onClick={() => deleteTripById(trip._id)}
               className="bg-red-600 hover:bg-red-400 transition-all px-2 py-2 rounded-md"
             >
-              Delete
+              {deletePending ? "Deleting..." : "Delete"}
             </button>
           </div>
           <p className="text-sm text-gray-600">
