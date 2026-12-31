@@ -33,7 +33,7 @@ export default function Home() {
   }
 
   async function deleteTripById(id: string) {
-    await fetch(`/api/plan/${id}`, {
+    await fetch(`/api/trips/${id}`, {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
     });
