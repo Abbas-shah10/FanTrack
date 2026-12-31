@@ -31,6 +31,13 @@ export default function Home() {
     }
   }
 
+  async function deleteTripById(id: string) {
+    await fetch(`/api/plan/${id}`, {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
   return (
     <main className="p-8 max-w-3xl mx-auto">
       <div className="flex items-center justify-between mb-12">
@@ -68,7 +75,12 @@ export default function Home() {
       {trips.length === 0 && <p className="text-gray-500">No trips yet.</p>}
       {trips.map((trip) => (
         <div key={trip._id} className="border rounded p-4 mb-4">
-          <h3 className="font-bold">{trip.eventInfo.eventName}</h3>
+          <div className="flex items-center justify-between">
+            <h3 className="font-bold">{trip.eventInfo.eventName}</h3>
+            <button className="bg-red-600 hover:bg-red-400 transition-all px-2 py-2 rounded-md">
+              Delete
+            </button>
+          </div>
           <p className="text-sm text-gray-600">
             {trip.eventInfo.city} ·{" "}
             {new Date(trip.eventInfo.eventDate).toDateString()} · {trip.status}
